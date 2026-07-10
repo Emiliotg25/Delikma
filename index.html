@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deligma | Sabores Peruanos en Castellón</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pastel-pink: #FFF0F5;
+            --pastel-yellow: #FEF9E7;
+            --pastel-brown: #8D6E63;
+            --pastel-accent: #E8A7A1;
+            --text-dark: #4A3E3D;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--pastel-pink);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(232, 167, 161, 0.15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background-color: var(--pastel-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            /* Cuando tengas tu logo, quitas este div y usas: <img src="logo.png" alt="Deligma Logo" width="50"> */
+        }
+
+        h1.brand-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--pastel-brown);
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--pastel-brown);
+            transition: transform 0.2s;
+        }
+
+        .cart-icon-container:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--pastel-accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--pastel-yellow) 0%, var(--pastel-pink) 100%);
+            padding: 60px 5%;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--pastel-brown);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+
+        .badge-info {
+            display: inline-block;
+            background-color: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px dashed var(--pastel-accent);
+            color: var(--pastel-brown);
+        }
+
+        /* --- PRODUCTOS --- */
+        .catalog {
+            padding: 60px 5%;
+        }
+
+        .catalog-title {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: var(--pastel-brown);
+            margin-bottom: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(232, 167, 161, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(232, 167, 161, 0.2);
+        }
+
+        .product-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #F5F5F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 3rem;
+            /* Reemplazar por <img src="imagen.jpg" class="product-img"> luego */
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--pastel-brown);
+        }
+
+        .btn-add {
+            background-color: var(--pastel-accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #D4938D;
+        }
+
+        /* --- CARRITO (Capa Lateral Desplegable) --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--pastel-pink);
+            margin-bottom: 20px;
+        }
+
+        .cart-header h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--pastel-brown);
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--pastel-pink);
+        }
+
+        .cart-item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-qty {
+            background-color: var(--pastel-pink);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            border-top: 2px solid var(--pastel-pink);
+            padding-top: 20px;
+        }
+
+        .total-price {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: #25D366; /* Color de WhatsApp */
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-checkout:hover {
+            background-color: #128C7E;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background-color: var(--pastel-brown);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-placeholder">D</div> <h1 class="brand-name">Deligma</h1>
+        </div>
+        <div class="cart-icon-container" onclick="toggleCart()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Sabores peruanos hechos con amor</h2>
+        <p>Disfruta de la auténtica pastelería artesanal y empanadas en Castellón de la Plana. Pedidos online con recogida o reparto a domicilio.</p>
+        <span class="badge-info"><i class="fa-solid fa-truck"></i> Reparto en Castellón y alrededores</span>
+    </section>
+
+    <main class="catalog">
+        <h3 class="catalog-title">Nuestra Carta</h3>
+        <div class="products-grid" id="products-container">
+            </div>
+    </main>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            </div>
+        <div class="cart-footer">
+            <div class="total-price">
+                <span>Total:</span>
+                <span id="cart-total">0.00€</span>
+            </div>
+            <button class="btn-checkout" onclick="sendWhatsAppOrder()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Deligma - Castellón de la Plana. Dulces y empanadas peruanas.</p>
+    </footer>
+
+    <script>
+        // 1. DATOS DE LOS PRODUCTOS (Fácil de editar o añadir más en el futuro)
+        const products = [
+            { id: 1, name: "Chocotejas de Lúcuma", price: 2.50, desc: "Deliciosas chocotejas artesanales rellenas de manjarblanco y el auténtico sabor de la lúcuma peruana.", icon: "🍫" },
+            { id: 2, name: "Empanada de Carne", price: 3.50, desc: "Empanada tradicional al estilo peruano, rellena de carne sazonada, huevo y aceituna.", icon: "🥟" },
+            { id: 3, name: "Empanada de Pollo", price: 3.50, desc: "Jugoso relleno de pollo desmenuzado con el toque de especias peruanas.", icon: "🥟" },
+            { id: 4, name: "Empanada de Jamón y Queso", price: 3.00, desc: "La combinación clásica, horneada al punto perfecto de cremosidad.", icon: "🥟" }
+        ];
+
+        let cart = [];
+        const WHATSAPP_NUMBER = "34631631839"; // Prefijo de España (34) + tu número
+
+        // 2. RENDERIZAR PRODUCTOS EN LA PÁGINA
+        function displayProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-img-placeholder">
+                        ${product.icon} </div>
+                    <div class="product-info">
+                        <h4 class="product-title">${product.name}</h4>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-meta">
+                            <span class="product-price">${product.price.toFixed(2)}€</span>
+                            <button class="btn-add" onclick="addToCart(${product.id})">Añadir</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. LOGICA DEL CARRITO INTERACTIVO
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+        }
+
+        function changeQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== id);
+                }
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            // Actualizar número en el icono de la cesta
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalCount;
+
+            // Renderizar items dentro del sidebar
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#aaa; margin-top:20px;">Tu carrito está vacío</p>';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <small>${(item.price * item.quantity).toFixed(2)}€</small>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="btn-qty" onclick="changeQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="btn-qty" onclick="changeQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Calcular y reflejar total
+            const totalSum = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-total').innerText = `${totalSum.toFixed(2)}€`;
+        }
+
+        // 4. ENVÍO DEL PEDIDO AUTOMÁTICO A TU WHATSAPP
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                alert("El carrito está vacío. ¡Añade alguna delicia antes de pedir!");
+                return;
+            }
+
+            let message = "¡Hola Deligma! 🇵🇪✨ Me gustaría hacer el siguiente pedido:\n\n";
+            cart.forEach(item => {
+                message += `▪️ *${item.quantity}x* ${item.name} (${(item.price * item.quantity).toFixed(2)}€)\n`;
+            });
+            
+            const totalSum = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\n💰 *Total:* ${totalSum.toFixed(2)}€\n\n`;
+            message += "🛵 _Por favor, indicadme disponibilidad para reparto o recogida._";
+
+            // Codificar el texto para que sea compatible con una URL de WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            // Abrir WhatsApp en pestaña nueva
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Inicializar la tienda al cargar la página
+        displayProducts();
+    </script>
+</body>
+</html>
